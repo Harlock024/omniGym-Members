@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "184376127684",
+    "project_id": "omnigym-567a8",
+    "storage_bucket": "omnigym-567a8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:184376127684:android:932b915e93a37887531991",
+        "android_client_info": {
+          "package_name": "com.example.omnigym"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "184376127684-pec686gnuqht4bllten02v41pvevohfq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFwTIzqv9Y3KBFa6ATUXxYUvEpkVIHrsE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "184376127684-pec686gnuqht4bllten02v41pvevohfq.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "184376127684-ehjestrh1ft2d78u1bqcubijd2p7aalv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.omnigym"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:184376127684:android:7bf4ac5620d304a4531991",
+        "android_client_info": {
+          "package_name": "com.example.omnigym_member_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "184376127684-pec686gnuqht4bllten02v41pvevohfq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFwTIzqv9Y3KBFa6ATUXxYUvEpkVIHrsE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "184376127684-pec686gnuqht4bllten02v41pvevohfq.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "184376127684-ehjestrh1ft2d78u1bqcubijd2p7aalv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.omnigym"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
