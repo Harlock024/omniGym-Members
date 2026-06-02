@@ -9,6 +9,7 @@ import '../../core/models/membership_plan.dart';
 import '../../core/models/tenant.dart';
 import '../../core/providers/providers.dart';
 import '../../core/utils/date_format.dart';
+import 'member_drawer.dart';
 
 class MemberHomeScreen extends ConsumerWidget {
   const MemberHomeScreen({super.key});
@@ -19,6 +20,7 @@ class MemberHomeScreen extends ConsumerWidget {
     final tenant = ref.watch(activeTenantProvider).valueOrNull;
 
     return Scaffold(
+      drawer: const MemberDrawer(),
       appBar: AppBar(
         titleSpacing: 16,
         title: Row(
@@ -275,14 +277,14 @@ class _ActionButtons extends StatelessWidget {
         ElevatedButton.icon(
           icon: const Icon(Icons.qr_code_2),
           label: const Text('Mostrar QR'),
-          onPressed: () => context.push('/member/qr'),
+          onPressed: () => context.go('/member/home/qr'),
         ),
         const SizedBox(height: 14),
         ElevatedButton.icon(
           icon: const Icon(Icons.location_on),
           label: const Text('Check-in GPS'),
           onPressed:
-              checkInBlocked ? null : () => context.push('/member/checkin'),
+              checkInBlocked ? null : () => context.go('/member/home/checkin'),
         ),
         if (checkInBlocked)
           Padding(
@@ -302,7 +304,7 @@ class _ActionButtons extends StatelessWidget {
         ElevatedButton.icon(
           icon: const Icon(Icons.history),
           label: const Text('Mis accesos'),
-          onPressed: () => context.push('/member/history'),
+          onPressed: () => context.go('/member/home/history'),
         ),
       ],
     );

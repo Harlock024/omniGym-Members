@@ -30,6 +30,22 @@ class MemberRepository {
         );
   }
 
+  /// Actualiza los datos editables por el propio socio (nombre, teléfono, foto).
+  Future<void> updateProfile({
+    required String tenantId,
+    required String memberId,
+    required String name,
+    String? phone,
+    String? photoUrl,
+  }) {
+    return _col(tenantId).doc(memberId).update({
+      'name': name.trim(),
+      'phone': phone?.trim().isEmpty ?? true ? null : phone!.trim(),
+      'photo_url':
+          photoUrl?.trim().isEmpty ?? true ? null : photoUrl!.trim(),
+    });
+  }
+
   Future<void> logCheckIn({
     required String tenantId,
     required String branchId,

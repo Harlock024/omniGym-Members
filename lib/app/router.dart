@@ -8,6 +8,7 @@ import '../features/auth/login_screen.dart';
 import '../features/member_portal/member_checkin_screen.dart';
 import '../features/member_portal/member_history_screen.dart';
 import '../features/member_portal/member_home_screen.dart';
+import '../features/member_portal/member_profile_screen.dart';
 import '../features/member_portal/member_qr_screen.dart';
 
 String homeForRole(String? role) {
@@ -48,30 +49,27 @@ final routerProvider = Provider<GoRouter>((ref) {
           if (ref.read(authStateProvider).valueOrNull == null) return '/login';
           return null;
         },
-      ),
-      GoRoute(
-        path: '/member/qr',
-        builder: (context, _) => const MemberQrScreen(),
-        redirect: (context, state) {
-          if (ref.read(authStateProvider).valueOrNull == null) return '/login';
-          return null;
-        },
-      ),
-      GoRoute(
-        path: '/member/checkin',
-        builder: (context, _) => const MemberCheckInScreen(),
-        redirect: (context, state) {
-          if (ref.read(authStateProvider).valueOrNull == null) return '/login';
-          return null;
-        },
-      ),
-      GoRoute(
-        path: '/member/history',
-        builder: (context, _) => const MemberHistoryScreen(),
-        redirect: (context, state) {
-          if (ref.read(authStateProvider).valueOrNull == null) return '/login';
-          return null;
-        },
+        // Rutas hijas: la jerarquía de la URL (p.ej. /member/home/profile)
+        // codifica la pila [Inicio, Perfil], así "atrás" siempre regresa a
+        // Inicio aunque el router refresque por el cambio de authState.
+        routes: [
+          GoRoute(
+            path: 'profile',
+            builder: (context, _) => const MemberProfileScreen(),
+          ),
+          GoRoute(
+            path: 'qr',
+            builder: (context, _) => const MemberQrScreen(),
+          ),
+          GoRoute(
+            path: 'checkin',
+            builder: (context, _) => const MemberCheckInScreen(),
+          ),
+          GoRoute(
+            path: 'history',
+            builder: (context, _) => const MemberHistoryScreen(),
+          ),
+        ],
       ),
     ],
   );
