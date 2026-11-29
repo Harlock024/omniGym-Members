@@ -35,7 +35,10 @@ class CheckIn {
 class CheckInEntry {
   final String id;
   final String branchId;
-  final CheckInMethod method;
+
+  /// El método puede no venir en el documento (el staff app no siempre lo
+  /// escribe); en ese caso queda `null` y la UI muestra un icono neutro.
+  final CheckInMethod? method;
   final CheckInResult result;
   final DateTime timestamp;
   final String? denialReason;
@@ -53,17 +56,42 @@ class CheckInEntry {
     return CheckInEntry(
       id: data['id'] as String? ?? '',
       branchId: data['branch_id'] as String? ?? '',
-      method: CheckInMethod.values.firstWhere(
-        (e) => e.name == data['method'],
-        orElse: () => CheckInMethod.manual,
-      ),
-      result: CheckInResult.values.firstWhere(
-        (e) => e.name == data['result'],
-        orElse: () => CheckInResult.denied,
-      ),
+      method: _parseMethod(data['method']),
+      result: _parseResult(data['result']),
       // serverTimestamp may still be null on a freshly written doc.
       timestamp: (data['timestamp'] as Timestamp?)?.toDate() ?? DateTime.now(),
       denialReason: data['denial_reason'] as String?,
     );
+  }
+
+  /// Tolerante a string (`"gps"`), entero (índice del enum) o ausencia (`null`).
+  static CheckInMethod? _parseMethod(dynamic raw) {
+    if (raw == null) return null;
+    if (raw is int && raw >= 0 && raw < CheckInMethod.values.length) {
+      return CheckInMethod.values[raw];
+    }
+    final s = raw.toString().toLowerCase();
+    for (final m in CheckInMethod.values) {
+      if (m.name == s) return m;
+    }
+    return null;
+  }
+
+  /// Si el documento existe pero no trae `result`, es un acceso concedido
+  /// (la presencia del registro = el socio entró). Solo se marca denegado
+  /// cuando el campo lo dice explícitamente.
+  static CheckInResult _parseResult(dynamic raw) {
+    if (raw == null) return CheckInResult.granted;
+    if (raw is bool) {
+      return raw ? CheckInResult.granted : CheckInResult.denied;
+    }
+    if (raw is int && raw >= 0 && raw < CheckInResult.values.length) {
+      return CheckInResult.values[raw];
+    }
+    final s = raw.toString().toLowerCase();
+    if (s == 'denied' || s == 'denegado' || s == 'rejected' || s == 'false') {
+      return CheckInResult.denied;
+    }
+    return CheckInResult.granted;
   }
 }

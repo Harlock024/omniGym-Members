@@ -60,6 +60,7 @@ class _CheckInTile extends StatelessWidget {
         CheckInMethod.qr => Icons.qr_code_2,
         CheckInMethod.gps => Icons.location_on,
         CheckInMethod.manual => Icons.edit,
+        null => Icons.login,
       };
 
   @override
